@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genius Quiz</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+
+:root{
+    --bg:#070b18;
+    --panel:#10172a;
+    --panel2:#151d32;
+    --border:rgba(255,255,255,.10);
+    --text:#f7f9ff;
+    --muted:#9ba8c7;
+    --accent:#6be7ff;
+    --accent2:#8d7cff;
+    --success:#42df8b;
+    --danger:#ff6673;
+    --warning:#ffcc5c;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 10% 10%,rgba(99,87,255,.22),transparent 32%),
+        radial-gradient(circle at 90% 85%,rgba(46,214,255,.18),transparent 30%),
+        linear-gradient(145deg,#050814,#0b1021 60%,#11172b);
+}
+
+button{
+    font-family:inherit;
+}
+
+.page{
+    min-height:100vh;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:32px 18px;
+}
+
+.page.active{
+    display:flex;
+    animation:pageIn .45s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(16px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.app-shell{
+    width:min(1120px,96%);
+}
+
+.panel{
+    width:100%;
+    background:
+        linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:36px;
+    box-shadow:0 24px 80px rgba(0,0,0,.38);
+    backdrop-filter:blur(22px);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.brand-mark{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    font-weight:900;
+    color:#07101c;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 8px 30px rgba(108,224,255,.22);
+}
+
+.brand-name{
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.3px;
+}
+
+.hero{
+    text-align:center;
+}
+
+.hero h1{
+    font-size:clamp(52px,8vw,100px);
+    line-height:1;
+    letter-spacing:-3px;
+    margin:16px 0 18px;
+    background:linear-gradient(90deg,#fff,#79ebff,#aa95ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:680px;
+    margin:0 auto 32px;
+    color:var(--muted);
+    font-size:18px;
+    line-height:1.7;
+}
+
+.primary-btn{
+    border:none;
+    border-radius:16px;
+    min-height:54px;
+    padding:0 26px;
+    font-size:16px;
+    font-weight:800;
+    color:#08111e;
+    cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),#9f8cff);
+    box-shadow:0 12px 32px rgba(106,218,255,.16);
+    transition:.2s ease;
+}
+
+.primary-btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.06);
+}
+
+.primary-btn:active{
+    transform:translateY(0);
+}
+
+/* ROBOT */
+
+.robot-wrap{
+    display:flex;
+    justify-content:center;
+    margin:8px 0 14px;
+}
+
+.robot{
+    position:relative;
+    width:200px;
+    height:285px;
+    animation:floatRobot 3s ease-in-out infinite;
+}
+
+@keyframes floatRobot{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+}
+
+.robot-shadow{
+    position:absolute;
+    width:120px;
+    height:18px;
+    left:40px;
+    bottom:0;
+    border-radius:50%;
+    background:rgba(0,0,0,.34);
+    filter:blur(9px);
+}
+
+.hat-top{
+    position:absolute;
+    width:140px;
+    height:22px;
+    left:30px;
+    top:0;
+    background:#050608;
+    transform:skewX(-17deg);
+    border-radius:4px;
+    z-index:8;
+}
+
+.hat-base{
+    position:absolute;
+    width:80px;
+    height:40px;
+    left:60px;
+    top:14px;
+    background:#07080b;
+    z-index:7;
+}
+
+.tassel{
+    position:absolute;
+    width:3px;
+    height:52px;
+    left:160px;
+    top:18px;
+    background:#ffd85a;
+    z-index:10;
+}
+
+.tassel:after{
+    content:"";
+    position:absolute;
+    width:11px;
+    height:17px;
+    left:-4px;
+    bottom:-11px;
+    border-radius:4px 4px 9px 9px;
+    background:#ffd85a;
+}
+
+.robot-head{
+    position:absolute;
+    width:132px;
+    height:108px;
+    left:34px;
+    top:40px;
+    border-radius:38px;
+    background:linear-gradient(145deg,#f3fbff,#879eb2);
+    border:3px solid #dff9ff;
+    box-shadow:0 12px 26px rgba(0,0,0,.28);
+}
+
+.face{
+    position:absolute;
+    width:102px;
+    height:64px;
+    left:12px;
+    top:20px;
+    background:#06121c;
+    border:2px solid #59e8ff;
+    border-radius:25px;
+}
+
+.eye{
+    position:absolute;
+    width:14px;
+    height:14px;
+    top:20px;
+    border-radius:50%;
+    background:#69f2ff;
+    box-shadow:0 0 12px #69f2ff;
+}
+
+.eye.left{left:25px}
+.eye.right{right:25px}
+
+.mouth{
+    position:absolute;
+    width:30px;
+    height:8px;
+    left:34px;
+    top:41px;
+    border-bottom:3px solid #69efff;
+    border-radius:50%;
+}
+
+.robot-body{
+    position:absolute;
+    width:140px;
+    height:125px;
+    left:30px;
+    top:148px;
+    background:linear-gradient(180deg,#111216,#060709);
+    border:2px solid #252830;
+    border-radius:22px 22px 38px 38px;
+}
+
+.shirt{
+    position:absolute;
+    width:72px;
+    height:62px;
+    left:32px;
+    top:14px;
+    background:#ebf8ff;
+    clip-path:polygon(0 0,30% 13%,50% 45%,70% 13%,100% 0,100% 100%,0 100%);
+}
+
+.tie{
+    position:absolute;
+    width:13px;
+    height:48px;
+    left:62px;
+    top:27px;
+    background:linear-gradient(#7868ff,#4b43d9);
+    clip-path:polygon(50% 0,100% 20%,70% 100%,30% 100%,0 20%);
+}
+
+.arm{
+    position:absolute;
+    width:30px;
+    height:98px;
+    top:161px;
+    border-radius:20px;
+    background:#090a0d;
+}
+
+.arm.left{
+    left:10px;
+    transform:rotate(8deg);
+}
+
+.arm.right{
+    right:10px;
+    transform:rotate(-8deg);
+}
+
+/* TEXT */
+
+.title{
+    text-align:center;
+    font-size:clamp(28px,4vw,44px);
+    letter-spacing:-1px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--muted);
+    line-height:1.6;
+    margin-bottom:28px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+    gap:14px;
+}
+
+.option-btn{
+    min-height:78px;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:16px;
+    cursor:pointer;
+    color:#edf3ff;
+    font-size:16px;
+    font-weight:700;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+    transition:.2s ease;
+}
+
+.option-btn:hover{
+    transform:translateY(-3px);
+    border-color:rgba(104,229,255,.55);
+    background:linear-gradient(180deg,rgba(94,225,255,.12),rgba(135,116,255,.08));
+}
+
+/* QUIZ */
+
+.quiz-top{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.stat{
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px 16px;
+    background:rgba(255,255,255,.045);
+    min-width:0;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:5px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.stat-value{
+    font-weight:800;
+    font-size:16px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.timer-value{
+    font-size:22px;
+    letter-spacing:.5px;
+}
+
+.timer-warning{
+    color:var(--warning);
+}
+
+.timer-danger{
+    color:var(--danger);
+    animation:timerPulse .5s infinite alternate;
+}
+
+@keyframes timerPulse{
+    from{transform:scale(1)}
+    to{transform:scale(1.04)}
+}
+
+.progress-track{
+    height:8px;
+    background:rgba(255,255,255,.08);
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:26px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .3s ease;
+}
+
+.question-card{
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:28px;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+}
+
+.question-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+
+.difficulty{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 12px;
+    border-radius:999px;
+    color:#ffe69a;
+    background:rgba(255,199,75,.10);
+    border:1px solid rgba(255,199,75,.25);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.4px;
+}
+
+.score-mini{
+    color:var(--muted);
+    font-size:14px;
+}
+
+#questionText{
+    font-size:clamp(20px,3vw,28px);
+    line-height:1.45;
+    margin-bottom:24px;
+}
+
+.answers{
+    display:grid;
+    gap:12px;
+}
+
+.answer-btn{
+    width:100%;
+    min-height:58px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:15px 17px;
+    color:#edf2ff;
+    background:rgba(255,255,255,.04);
+    font-size:16px;
+    text-align:left;
+    cursor:pointer;
+    transition:.18s ease;
+}
+
+.answer-btn:hover:not(:disabled){
+    transform:translateX(4px);
+    border-color:rgba(99,228,255,.48);
+    background:rgba(99,228,255,.07);
+}
+
+.answer-btn.correct{
+    background:rgba(54,219,130,.15);
+    border-color:rgba(66,223,139,.8);
+    color:#dfffee;
+}
+
+.answer-btn.wrong{
+    background:rgba(255,91,107,.14);
+    border-color:rgba(255,102,115,.85);
+    color:#ffe3e6;
+}
+
+.answer-btn:disabled{
+    cursor:default;
+}
+
+.feedback{
+    min-height:36px;
+    margin-top:18px;
+    font-size:17px;
+    font-weight:800;
+}
+
+.correct-text{
+    color:var(--success);
+}
+
+.wrong-text{
+    color:var(--danger);
+}
+
+.quiz-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:6px;
+}
+
+#nextBtn{
+    display:none;
+}
+
+/* RESULT */
+
+.result-card{
+    text-align:center;
+}
+
+.result-badge{
+    width:78px;
+    height:78px;
+    margin:0 auto 14px;
+    border-radius:22px;
+    display:grid;
+    place-items:center;
+    font-size:38px;
+    background:linear-gradient(135deg,rgba(94,231,255,.15),rgba(141,124,255,.16));
+    border:1px solid var(--border);
+}
+
+.result-score{
+    font-size:clamp(64px,10vw,104px);
+    font-weight:900;
+    line-height:1;
+    margin:20px 0 14px;
+    letter-spacing:-4px;
+    background:linear-gradient(90deg,#fff,#66e9ff,#9a84ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.result-message{
+    font-size:21px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.result-time{
+    color:var(--muted);
+    margin-bottom:28px;
+}
+
+/* CONFETTI */
+
+#confettiCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:9999;
+}
+
+@media(max-width:760px){
+    .panel{
+        padding:22px;
+        border-radius:22px;
+    }
+
+    .quiz-top{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .question-card{
+        padding:20px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- INTRO -->
+<section id="introPage" class="page active">
+    <div class="app-shell">
+        <div class="panel hero">
+
+            <div class="brand">
+                <div class="brand-mark">G</div>
+                <div class="brand-name">GENIUS QUIZ</div>
+            </div>
+
+            <h1>Welcome Genius</h1>
+
+            <p>
+                A smarter quiz challenge built for students from Grade 1 to Grade 12.
+                Choose your class, choose a subject, and test how sharp you really are.
+            </p>
+
+            <button class="primary-btn" onclick="showPage('classPage')">
+                Start Challenge →
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CLASS -->
+<section id="classPage" class="page">
+    <div class="app-shell">
+        <div class="panel">
+
+            <div class="robot-wrap">
+                <div class="robot">
+                    <div class="hat-top"></div>
+                    <div class="hat-base"></div>
+                    <div class="tassel"></div>
+
+                    <div class="robot-head">
+                        <div class="face">
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+
+                    <div class="robot-body">
+                        <div class="shirt"></div>
+                        <div class="tie"></div>
+                    </div>
+
+                    <div class="robot-shadow"></div>
+                </div>
+            </div>
+
+            <h2 class="title">Choose Your Class</h2>
+
+            <p class="subtitle">
+                Questions become progressively more challenging from Grade 1 to Grade 12.
+            </p>
+
+            <div class="grid" id="classGrid"></div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SUBJECT -->
+<section id="subjectPage" class="page">
+    <div class="app-shell">
+        <div class="panel">
+
+            <div class="brand">
+                <div class="brand-mark">G</div>
+                <div class="brand-name">GENIUS QUIZ</div>
+            </div>
+
+            <h2 class="title">Choose a Subject</h2>
+
+            <p class="subtitle">
+                Selected:
+                <strong id="selectedClassText"></strong>
+            </p>
+
+            <div class="grid">
+
+                <button class="option-btn" onclick="selectSubject('Maths')">
+                    🧮 Maths
+                </button>
+
+                <button class="option-btn" onclick="selectSubject('History')">
+                    🏛 History
+                </button>
+
+                <button class="option-btn" onclick="selectSubject('Geography')">
+                    🌍 Geography
+                </button>
+
+                <button class="option-btn" onclick="selectSubject('Political Science')">
+                    ⚖ Political Science
+                </button>
+
+                <button class="option-btn" onclick="selectSubject('Biology')">
+                    🧬 Biology
+                </button>
+
+                <button class="option-btn" onclick="selectSubject('Chemistry')">
+                    ⚗ Chemistry
+                </button>
+
+                <button class="option-btn" onclick="selectSubject('Physics')">
+                    ⚡ Physics
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- QUIZ -->
+<section id="quizPage" class="page">
+    <div class="app-shell">
+        <div class="panel">
+
+            <div class="quiz-top">
+
+                <div class="stat">
+                    <div class="stat-label">Class</div>
+                    <div class="stat-value" id="quizGrade"></div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Subject</div>
+                    <div class="stat-value" id="quizSubject"></div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Question</div>
+                    <div class="stat-value" id="questionCounter"></div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">Time Left</div>
+                    <div class="stat-value timer-value" id="timerDisplay">
+                        10:00
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="question-card">
+
+                <div class="question-meta">
+                    <div class="difficulty" id="difficultyText">
+                        HARD MODE
+                    </div>
+
+                    <div class="score-mini">
+                        Score:
+                        <strong id="liveScore">0</strong>
+                    </div>
+                </div>
+
+                <h2 id="questionText"></h2>
+
+                <div class="answers" id="answerContainer"></div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="quiz-actions">
+                    <button
+                        class="primary-btn"
+                        id="nextBtn"
+                        onclick="nextQuestion()"
+                    >
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- RESULT -->
+<section id="resultPage" class="page">
+    <div class="app-shell">
+        <div class="panel result-card">
+
+            <div class="result-badge">🏆</div>
+
+            <h2 class="title">Challenge Complete</h2>
+
+            <div class="result-score" id="scoreDisplay"></div>
+
+            <div class="result-message" id="resultMessage"></div>
+
+            <div class="result-time" id="resultTime"></div>
+
+            <button class="primary-btn" onclick="restartQuiz()">
+                Start New Challenge
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+<script>
+
+/* ===========================
+STATE
+=========================== */
+
+let selectedGrade = 1;
+let selectedSubject = "";
+
+let activeQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+let timerInterval = null;
+let quizFinished = false;
+
+const TOTAL_TIME = 600;
+let timeLeft = TOTAL_TIME;
+
+
+/* ===========================
+PAGE
+=========================== */
+
+function showPage(id){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => page.classList.remove("active"));
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+
+/* ===========================
+ORDINAL
+=========================== */
+
+function ordinal(n){
+
+    if(n === 1) return "1st";
+    if(n === 2) return "2nd";
+    if(n === 3) return "3rd";
+
+    return n + "th";
+}
+
+
+/* ===========================
+CLASS BUTTONS
+=========================== */
+
+const classGrid =
+    document.getElementById("classGrid");
+
+for(let grade=1; grade<=12; grade++){
+
+    const button =
+        document.createElement("button");
+
+    button.className =
+        "option-btn";
+
+    button.textContent =
+        "🎓 " + ordinal(grade) + " Class";
+
+    button.onclick = () =>
+        chooseGrade(grade);
+
+    classGrid.appendChild(button);
+}
+
+function chooseGrade(grade){
+
+    selectedGrade = grade;
+
+    document
+        .getElementById("selectedClassText")
+        .textContent =
+        ordinal(grade) + " Class";
+
+    showPage("subjectPage");
+}
+
+
+/* ===========================
+SUBJECT
+=========================== */
+
+function selectSubject(subject){
+
+    selectedSubject = subject;
+
+    createQuiz();
+    startQuiz();
+}
+
+
+/* ===========================
+RANDOM
+=========================== */
+
+function random(min,max){
+
+    return Math.floor(
+        Math.random() * (max-min+1)
+    ) + min;
+}
+
+function shuffle(array){
+
+    const arr = [...array];
+
+    for(let i=arr.length-1;i>0;i--){
+
+        const j =
+            Math.floor(
+                Math.random()*(i+1)
+            );
+
+        [arr[i],arr[j]] =
+            [arr[j],arr[i]];
+    }
+
+    return arr;
+}
+
+
+/* ===========================
+LOUD SOUND ENGINE
+=========================== */
+
+let audioContext = null;
+
+function getAudioContext(){
+
+    if(!audioContext){
+
+        audioContext =
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+    }
+
+    if(audioContext.state === "suspended"){
+        audioContext.resume();
+    }
+
+    return audioContext;
+}
+
+
+/* LOUD CORRECT SOUND */
+
+function playCorrectSound(){
+
+    const ctx =
+        getAudioContext();
+
+    const now =
+        ctx.currentTime;
+
+    const master =
+        ctx.createGain();
+
+    master.gain.value = 0.72;
+
+    master.connect(
+        ctx.destination
+    );
+
+    const notes = [
+        523.25,
+        659.25,
+        783.99,
+        1046.50
+    ];
+
+    notes.forEach(
+        (frequency,index) => {
+
+            const osc =
+                ctx.createOscillator();
+
+            const gain =
+                ctx.createGain();
+
+            osc.type =
+                index < 2
+                ? "triangle"
+                : "sine";
+
+            osc.frequency.value =
+                frequency;
+
+            const start =
+                now +
+                index*.075;
+
+            gain.gain.setValueAtTime(
+                .001,
+                start
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                .45,
+                start+.015
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                .001,
+                start+.22
+            );
+
+            osc.connect(gain);
+            gain.connect(master);
+
+            osc.start(start);
+            osc.stop(start+.24);
+        }
+    );
+}
+
+
+/* LOUD WRONG SOUND */
+
+function playWrongSound(){
+
+    const ctx =
+        getAudioContext();
+
+    const now =
+        ctx.currentTime;
+
+    const master =
+        ctx.createGain();
+
+    master.gain.value =
+        0.62;
+
+    master.connect(
+        ctx.destination
+    );
+
+    const osc1 =
+        ctx.createOscillator();
+
+    const osc2 =
+        ctx.createOscillator();
+
+    const gain1 =
+        ctx.createGain();
+
+    const gain2 =
+        ctx.createGain();
+
+    osc1.type =
+        "sawtooth";
+
+    osc2.type =
+        "square";
+
+    osc1.frequency.setValueAtTime(
+        220,
+        now
+    );
+
+    osc1.frequency.exponentialRampToValueAtTime(
+        90,
+        now+.4
+    );
+
+    osc2.frequency.setValueAtTime(
+        130,
+        now
+    );
+
+    osc2.frequency.exponentialRampToValueAtTime(
+        65,
+        now+.38
+    );
+
+    gain1.gain.setValueAtTime(
+        .38,
+        now
+    );
+
+    gain1.gain.exponentialRampToValueAtTime(
+        .001,
+        now+.42
+    );
+
+    gain2.gain.setValueAtTime(
+        .22,
+        now
+    );
+
+    gain2.gain.exponentialRampToValueAtTime(
+        .001,
+        now+.38
+    );
+
+    osc1.connect(gain1);
+    osc2.connect(gain2);
+
+    gain1.connect(master);
+    gain2.connect(master);
+
+    osc1.start(now);
+    osc2.start(now);
+
+    osc1.stop(now+.43);
+    osc2.stop(now+.4);
+}
+
+
+/* ===========================
+CONFETTI
+=========================== */
+
+const confettiCanvas =
+    document.getElementById("confettiCanvas");
+
+const confettiContext =
+    confettiCanvas.getContext("2d");
+
+let confettiPieces = [];
+let confettiAnimation = null;
+
+function resizeConfetti(){
+
+    confettiCanvas.width =
+        window.innerWidth;
+
+    confettiCanvas.height =
+        window.innerHeight;
+}
+
+window.addEventListener(
+    "resize",
+    resizeConfetti
+);
+
+resizeConfetti();
+
+function launchConfetti(){
+
+    const colors = [
+        "#5be7ff",
+        "#8d7cff",
+        "#4ce28d",
+        "#ffd763",
+        "#ff6b83",
+        "#ffffff"
+    ];
+
+    confettiPieces = [];
+
+    for(let i=0;i<120;i++){
+
+        confettiPieces.push({
+
+            x:
+                confettiCanvas.width/2 +
+                random(-180,180),
+
+            y:
+                confettiCanvas.height*.25,
+
+            size:
+                random(5,10),
+
+            speedX:
+                random(-7,7),
+
+            speedY:
+                random(-14,-5),
+
+            gravity:
+                .31 + Math.random()*.16,
+
+            rotation:
+                Math.random()*360,
+
+            rotationSpeed:
+                random(-10,10),
+
+            color:
+                colors[
+                    random(
+                        0,
+                        colors.length-1
+                    )
+                ],
+
+            life:
+                random(65,110)
+        });
+    }
+
+    if(confettiAnimation){
+        cancelAnimationFrame(confettiAnimation);
+    }
+
+    animateConfetti();
+}
+
+function animateConfetti(){
+
+    confettiContext.clearRect(
+        0,
+        0,
+        confettiCanvas.width,
+        confettiCanvas.height
+    );
+
+    confettiPieces.forEach(piece => {
+
+        piece.x += piece.speedX;
+        piece.y += piece.speedY;
+
+        piece.speedY += piece.gravity;
+
+        piece.rotation +=
+            piece.rotationSpeed;
+
+        piece.life--;
+
+        confettiContext.save();
+
+        confettiContext.translate(
+            piece.x,
+            piece.y
+        );
+
+        confettiContext.rotate(
+            piece.rotation *
+            Math.PI/180
+        );
+
+        confettiContext.fillStyle =
+            piece.color;
+
+        confettiContext.fillRect(
+            -piece.size/2,
+            -piece.size/2,
+            piece.size,
+            piece.size*.55
+        );
+
+        confettiContext.restore();
+    });
+
+    confettiPieces =
+        confettiPieces.filter(
+            p =>
+                p.life>0 &&
+                p.y<
+                confettiCanvas.height+40
+        );
+
+    if(confettiPieces.length){
+
+        confettiAnimation =
+            requestAnimationFrame(
+                animateConfetti
+            );
+
+    }else{
+
+        confettiContext.clearRect(
+            0,
+            0,
+            confettiCanvas.width,
+            confettiCanvas.height
+        );
+    }
+}
+
+
+/* ===========================
+NUMERIC OPTIONS
+=========================== */
+
+function numericOptions(answer,spread=12){
+
+    const set =
+        new Set([
+            Number(answer)
+        ]);
+
+    while(set.size<4){
+
+        const change =
+            random(-spread,spread);
+
+        if(change===0) continue;
+
+        const value =
+            Number(answer)+change;
+
+        if(Number.isFinite(value)){
+            set.add(value);
+        }
+    }
+
+    return shuffle(
+        [...set].map(
+            value =>
+                String(
+                    Number(
+                        value.toFixed(2)
+                    )
+                )
+        )
+    );
+}
+
+
+/* ===========================
+HARD MATHS
+=========================== */
+
+function createMathQuestion(grade){
+
+    let question="";
+    let answer=0;
+
+    if(grade===1){
+
+        const a=random(25,70);
+        const b=random(15,45);
+        const c=random(5,20);
+
+        answer=a+b-c;
+
+        question=
+            `Calculate: ${a} + ${b} - ${c}`;
+    }
+
+    else if(grade===2){
+
+        const a=random(15,35);
+        const b=random(4,12);
+
+        answer=a*b;
+
+        question=
+            `${a} boxes contain ${b} pencils each. How many pencils are there altogether?`;
+    }
+
+    else if(grade===3){
+
+        const divisor=random(4,12);
+        const quotient=random(10,35);
+        const dividend=divisor*quotient;
+
+        answer=quotient;
+
+        question=
+            `${dividend} sweets are divided equally among ${divisor} children. How many sweets does each child receive?`;
+    }
+
+    else if(grade===4){
+
+        const length=random(12,35);
+        const width=random(8,25);
+
+        answer=
+            2*(length+width);
+
+        question=
+            `A rectangle is ${length} cm long and ${width} cm wide. Find its perimeter.`;
+    }
+
+    else if(grade===5){
+
+        const denominator=
+            [6,8,10,12][
+                random(0,3)
+            ];
+
+        const n1=
+            random(1,denominator-1);
+
+        const n2=
+            random(1,denominator-1);
+
+        answer=n1+n2;
+
+        question=
+            `What is the numerator of ${n1}/${denominator} + ${n2}/${denominator} when the denominator remains ${denominator}?`;
+    }
+
+    else if(grade===6){
+
+        const percent=
+            [15,20,25,30,40,60,75][
+                random(0,6)
+            ];
+
+        const base=
+            random(5,25)*20;
+
+        answer=
+            base*percent/100;
+
+        question=
+            `Find ${percent}% of ${base}.`;
+    }
+
+    else if(grade===7){
+
+        const x=random(-12,22);
+        const a=random(3,9);
+        const b=random(-18,18);
+        const result=a*x+b;
+
+        answer=x;
+
+        question=
+            `Solve: ${a}x ${b>=0?"+":"-"} ${Math.abs(b)} = ${result}`;
+    }
+
+    else if(grade===8){
+
+        const a=random(4,14);
+        const b=random(3,10);
+        const c=random(2,8);
+
+        answer=
+            a*a+b*c;
+
+        question=
+            `Evaluate: ${a}² + (${b} × ${c})`;
+    }
+
+    else if(grade===9){
+
+        const x=random(2,14);
+        const a=random(3,10);
+        const b=random(2,20);
+        const c=a*x+b;
+
+        answer=x;
+
+        question=
+            `Solve for x: ${a}x + ${b} = ${c}`;
+    }
+
+    else if(grade===10){
+
+        const r1=random(2,12);
+        const r2=random(2,12);
+
+        const sum=r1+r2;
+        const product=r1*r2;
+
+        answer=product;
+
+        question=
+            `For x² - ${sum}x + ${product} = 0, what is the product of the roots?`;
+    }
+
+    else if(grade===11){
+
+        const n=random(6,14);
+
+        answer=
+            n*(n+1)/2;
+
+        question=
+            `Evaluate the series: 1 + 2 + 3 + ... + ${n}`;
+    }
+
+    else{
+
+        const a=random(2,10);
+        const x=random(2,9);
+
+        answer=
+            3*a*x*x;
+
+        question=
+            `If f(x) = ${a}x³, find f'(${x}).`;
+    }
+
+    return{
+        question,
+        correct:String(answer),
+        answers:numericOptions(
+            answer,
+            Math.max(
+                10,
+                Math.round(
+                    Math.abs(answer)*.35
+                )
+            )
+        )
+    };
+}
+
+
+/* ===========================
+QUESTION BANK
+=========================== */
+
+const questionDatabase={
+
+History:[
+
+["Which civilization built cities such as Harappa and Mohenjo-daro?","Indus Valley Civilization",["Indus Valley Civilization","Roman Civilization","Greek Civilization","Egyptian Civilization"],1,5],
+
+["Which ruler embraced Buddhism after the Kalinga War?","Ashoka",["Ashoka","Akbar","Harsha","Babur"],2,6],
+
+["Who founded the Mauryan Empire?","Chandragupta Maurya",["Chandragupta Maurya","Ashoka","Harsha","Samudragupta"],3,7],
+
+["Who wrote the Arthashastra?","Kautilya",["Kautilya","Kalidasa","Valmiki","Tulsidas"],4,8],
+
+["Who founded the Mughal Empire in India?","Babur",["Babur","Akbar","Humayun","Jahangir"],4,9],
+
+["The First Battle of Panipat was fought in which year?","1526",["1526","1556","1605","1757"],5,10],
+
+["Who introduced Sulh-i-Kul?","Akbar",["Akbar","Babur","Aurangzeb","Shah Jahan"],6,11],
+
+["Who built the Taj Mahal?","Shah Jahan",["Shah Jahan","Akbar","Jahangir","Aurangzeb"],3,9],
+
+["Which battle was fought in 1757?","Battle of Plassey",["Battle of Plassey","Battle of Buxar","Battle of Panipat","Battle of Haldighati"],6,12],
+
+["Who introduced the Doctrine of Lapse?","Lord Dalhousie",["Lord Dalhousie","Lord Wellesley","Lord Curzon","Lord Ripon"],7,12],
+
+["The Revolt of 1857 began prominently at which place?","Meerut",["Meerut","Delhi","Kanpur","Lucknow"],6,12],
+
+["In which year was the Indian National Congress founded?","1885",["1885","1905","1919","1942"],7,12],
+
+["Which movement arose strongly after the Partition of Bengal?","Swadeshi Movement",["Swadeshi Movement","Quit India Movement","Civil Disobedience Movement","Khilafat Movement"],8,12],
+
+["The Jallianwala Bagh massacre occurred in which year?","1919",["1919","1905","1920","1930"],7,12],
+
+["Which Act allowed detention without trial in 1919?","Rowlatt Act",["Rowlatt Act","Regulating Act","Charter Act","Pitt's India Act"],8,12],
+
+["Which event caused Gandhi to suspend the Non-Cooperation Movement?","Chauri Chaura incident",["Chauri Chaura incident","Dandi March","Jallianwala Bagh","Partition of Bengal"],8,12],
+
+["The Dandi March challenged which British policy?","Salt tax",["Salt tax","Land tax","Income tax","Railway tax"],7,12],
+
+["The Quit India Movement began in which year?","1942",["1942","1930","1919","1947"],7,12],
+
+["Who led the Indian National Army during World War II?","Subhas Chandra Bose",["Subhas Chandra Bose","Jawaharlal Nehru","Bhagat Singh","Sardar Patel"],7,12],
+
+["India became a republic on which date?","26 January 1950",["26 January 1950","15 August 1947","26 November 1949","2 October 1950"],6,12]
+
+],
+
+Geography:[
+
+["Which line divides Earth into the Northern and Southern Hemispheres?","Equator",["Equator","Prime Meridian","Tropic of Cancer","International Date Line"],1,5],
+
+["Which is the largest ocean?","Pacific Ocean",["Pacific Ocean","Indian Ocean","Atlantic Ocean","Arctic Ocean"],1,5],
+
+["What mainly causes day and night?","Earth's rotation",["Earth's rotation","Earth's revolution","Moon's orbit","Solar wind"],2,6],
+
+["What mainly causes seasons?","Earth's axial tilt and revolution",["Earth's axial tilt and revolution","Rotation only","Moon's gravity","Ocean currents"],4,8],
+
+["Which layer lies directly below Earth's crust?","Mantle",["Mantle","Outer core","Inner core","Atmosphere"],4,9],
+
+["Which plateau occupies much of southern India?","Deccan Plateau",["Deccan Plateau","Tibetan Plateau","Colorado Plateau","Malwa Plain"],4,9],
+
+["Which river flows through a rift valley between the Vindhya and Satpura ranges?","Narmada",["Narmada","Ganga","Godavari","Krishna"],6,12],
+
+["Which soil is particularly suitable for cotton?","Black soil",["Black soil","Desert soil","Laterite soil","Mountain soil"],5,10],
+
+["Which atmospheric layer contains most weather?","Troposphere",["Troposphere","Stratosphere","Mesosphere","Thermosphere"],5,10],
+
+["The ozone layer is mainly found in which atmospheric layer?","Stratosphere",["Stratosphere","Troposphere","Mesosphere","Exosphere"],6,12],
+
+["What rainfall forms when moist air is forced over mountains?","Orographic rainfall",["Orographic rainfall","Convectional rainfall","Cyclonic rainfall","Acid rain"],6,12],
+
+["Coriolis force results primarily from what?","Earth's rotation",["Earth's rotation","Earth's revolution","Solar radiation","Gravity of Moon"],8,12],
+
+["Which current helps moderate western Europe's climate?","North Atlantic Drift",["North Atlantic Drift","Labrador Current","Peru Current","Benguela Current"],8,12],
+
+["El Niño involves unusual warming in which region?","Central and eastern tropical Pacific",["Central and eastern tropical Pacific","North Atlantic","Arctic Ocean","Mediterranean Sea"],9,12],
+
+["Marble forms from limestone through which process?","Metamorphism",["Metamorphism","Weathering","Deposition","Erosion"],7,12],
+
+["Which tectonic plates collided to form the Himalayas?","Indian and Eurasian plates",["Indian and Eurasian plates","Pacific and Eurasian plates","African and Arabian plates","North American and Pacific plates"],7,12],
+
+["What does population density measure?","People per unit area",["People per unit area","Births per year","Deaths per year","Average family size"],6,12],
+
+["What is subsistence farming?","Farming mainly for the farmer's own needs",["Farming mainly for the farmer's own needs","Industrial crop export only","Mining farmland","Urban gardening only"],6,11],
+
+["What mainly causes ocean tides?","Gravitational pull of the Moon",["Gravitational pull of the Moon","Earth's magnetic field","Volcanoes","Ocean salinity"],5,10]
+
+],
+
+"Political Science":[
+
+["In a democracy, leaders are normally selected through what?","Elections",["Elections","Inheritance","Military appointment","Random selection"],1,5],
+
+["What is the basic meaning of democracy?","Rule by the people",["Rule by the people","Rule by one king","Military government","No laws"],2,6],
+
+["Which document provides India's fundamental system of government?","Constitution of India",["Constitution of India","Annual Budget","Election Manifesto","Census"],4,8],
+
+["At what age can Indian citizens normally vote?","18 years",["18 years","16 years","21 years","25 years"],5,10],
+
+["Which institution makes national laws in India?","Parliament",["Parliament","Supreme Court","Election Commission","RBI"],5,10],
+
+["Which branch interprets laws?","Judiciary",["Judiciary","Executive","Legislature","Media"],6,12],
+
+["Which branch implements laws?","Executive",["Executive","Judiciary","Legislature","Election Commission"],6,12],
+
+["What is the lower house of Parliament?","Lok Sabha",["Lok Sabha","Rajya Sabha","Vidhan Parishad","Supreme Court"],5,10],
+
+["What is the upper house of Parliament?","Rajya Sabha",["Rajya Sabha","Lok Sabha","Vidhan Sabha","Cabinet"],5,10],
+
+["Who is India's constitutional head?","President",["President","Prime Minister","Chief Justice","Speaker"],6,12],
+
+["Who is the effective executive head of India's Union government?","Prime Minister",["Prime Minister","President","Vice President","Chief Justice"],7,12],
+
+["Which body conducts elections in India?","Election Commission of India",["Election Commission of India","Supreme Court","UPSC","Finance Commission"],6,12],
+
+["Division of powers between Union and States is called what?","Federalism",["Federalism","Judicial review","Secularism","Universal franchise"],7,12],
+
+["Which Article guarantees equality before law?","Article 14",["Article 14","Article 19","Article 21","Article 32"],9,12],
+
+["Which Article protects life and personal liberty?","Article 21",["Article 21","Article 14","Article 17","Article 25"],9,12],
+
+["Which Article was called the heart and soul of the Constitution by Ambedkar?","Article 32",["Article 32","Article 14","Article 21","Article 356"],10,12],
+
+["Fundamental Rights are found in which Part?","Part III",["Part III","Part II","Part IV","Part V"],9,12],
+
+["Directive Principles are found in which Part?","Part IV",["Part IV","Part III","Part I","Part VI"],9,12],
+
+["The anti-defection law is in which Schedule?","Tenth Schedule",["Tenth Schedule","Seventh Schedule","Ninth Schedule","Twelfth Schedule"],10,12],
+
+["A Money Bill can be introduced only in which House?","Lok Sabha",["Lok Sabha","Rajya Sabha","Either House","Supreme Court"],9,12]
+
+],
+
+Biology:[
+
+["Which organ pumps blood through the human body?","Heart",["Heart","Liver","Lungs","Kidneys"],1,4],
+
+["Which part of a plant absorbs water and minerals?","Roots",["Roots","Leaves","Flowers","Fruit"],1,5],
+
+["Which process allows plants to manufacture food using sunlight?","Photosynthesis",["Photosynthesis","Respiration","Digestion","Fermentation"],3,7],
+
+["Which pigment absorbs light in green plants?","Chlorophyll",["Chlorophyll","Hemoglobin","Melanin","Keratin"],4,8],
+
+["What is the basic unit of life?","Cell",["Cell","Atom","Organ","Tissue"],4,8],
+
+["Which organelle contains most genetic material?","Nucleus",["Nucleus","Golgi apparatus","Vacuole","Ribosome"],6,12],
+
+["Which organelle produces most ATP during aerobic respiration?","Mitochondrion",["Mitochondrion","Ribosome","Lysosome","Golgi apparatus"],7,12],
+
+["Which organelle performs protein synthesis?","Ribosome",["Ribosome","Lysosome","Centrosome","Vacuole"],7,12],
+
+["Which cells primarily carry oxygen?","Red blood cells",["Red blood cells","White blood cells","Platelets","Neurons"],5,10],
+
+["Which protein carries oxygen in red blood cells?","Hemoglobin",["Hemoglobin","Insulin","Keratin","Amylase"],6,12],
+
+["Which blood component helps clotting?","Platelets",["Platelets","Red blood cells","Neurons","Alveoli"],6,11],
+
+["Which organ produces insulin?","Pancreas",["Pancreas","Liver","Kidney","Spleen"],7,12],
+
+["Which organ produces bile?","Liver",["Liver","Pancreas","Stomach","Kidney"],6,11],
+
+["Where does most nutrient absorption occur?","Small intestine",["Small intestine","Stomach","Large intestine","Esophagus"],6,11],
+
+["What is the functional unit of the kidney?","Nephron",["Nephron","Neuron","Alveolus","Villus"],8,12],
+
+["Where does gas exchange occur in the lungs?","Alveoli",["Alveoli","Bronchi","Trachea","Diaphragm"],6,11],
+
+["Which molecule carries hereditary information?","DNA",["DNA","ATP","Glucose","Cellulose"],7,12],
+
+["Which base is found in RNA instead of thymine?","Uracil",["Uracil","Thymine","Cytosine","Guanine"],9,12],
+
+["Which type of cell division produces two genetically similar daughter cells?","Mitosis",["Mitosis","Meiosis","Fertilisation","Crossing over"],8,12],
+
+["Which type of division reduces chromosome number by half?","Meiosis",["Meiosis","Mitosis","Binary fission","Budding"],8,12]
+
+],
+
+Chemistry:[
+
+["What is the formula of water?","H₂O",["H₂O","CO₂","O₂","H₂"],1,5],
+
+["Which gas is required for aerobic respiration?","Oxygen",["Oxygen","Nitrogen","Helium","Neon"],1,5],
+
+["Which state of matter has fixed shape and fixed volume?","Solid",["Solid","Liquid","Gas","Plasma"],2,6],
+
+["What is the smallest unit of an element?","Atom",["Atom","Cell","Tissue","Mixture"],4,8],
+
+["Which particle has negative charge?","Electron",["Electron","Proton","Neutron","Nucleus"],5,10],
+
+["Which particle has positive charge?","Proton",["Proton","Electron","Neutron","Photon"],5,10],
+
+["Atomic number equals the number of what?","Protons",["Protons","Neutrons","Electrons plus neutrons","Nucleons"],6,12],
+
+["What is the atomic number of carbon?","6",["6","8","12","14"],6,10],
+
+["What is the chemical symbol for sodium?","Na",["Na","So","S","Sn"],5,9],
+
+["What is the chemical symbol for potassium?","K",["K","P","Po","Pt"],6,10],
+
+["A solution with pH 3 is what?","Acidic",["Acidic","Basic","Neutral","Alkaline only"],6,11],
+
+["A solution with pH 11 is what?","Basic",["Basic","Acidic","Neutral","Metallic"],6,11],
+
+["Which type of bond forms through electron transfer?","Ionic bond",["Ionic bond","Covalent bond","Hydrogen bond","Metallic bond"],8,12],
+
+["Which bond involves sharing electrons?","Covalent bond",["Covalent bond","Ionic bond","Hydrogen bond","Nuclear bond"],8,12],
+
+["Oxidation is defined as what in electron terms?","Loss of electrons",["Loss of electrons","Gain of electrons","Gain of neutrons","Loss of protons"],9,12],
+
+["Reduction is defined as what in electron terms?","Gain of electrons",["Gain of electrons","Loss of electrons","Loss of neutrons","Gain of protons"],9,12],
+
+["What is Avogadro's constant approximately?","6.022 × 10²³ mol⁻¹",["6.022 × 10²³ mol⁻¹","3.00 × 10⁸ mol⁻¹","9.81 mol⁻¹","1.60 × 10⁻¹⁹ mol⁻¹"],10,12],
+
+["For an exothermic reaction, ΔH is generally what?","Negative",["Negative","Positive","Zero","Undefined"],10,12],
+
+["What is the maximum number of electrons in a p subshell?","6",["6","2","10","14"],10,12],
+
+["In electrolysis, oxidation occurs at which electrode?","Anode",["Anode","Cathode","Electrolyte","Salt bridge"],10,12]
+
+],
+
+Physics:[
+
+["Which force pulls objects toward Earth?","Gravity",["Gravity","Magnetism","Friction","Electricity"],1,5],
+
+["Which travels faster in vacuum?","Light",["Light","Sound","Both equally","Neither"],3,7],
+
+["What is the SI unit of force?","Newton",["Newton","Joule","Watt","Pascal"],4,8],
+
+["Speed equals distance divided by what?","Time",["Time","Mass","Force","Acceleration"],4,8],
+
+["What is the SI unit of energy?","Joule",["Joule","Newton","Watt","Ampere"],5,10],
+
+["What is the SI unit of power?","Watt",["Watt","Joule","Newton","Coulomb"],5,10],
+
+["Which instrument measures electric current?","Ammeter",["Ammeter","Voltmeter","Barometer","Thermometer"],6,11],
+
+["What is the SI unit of current?","Ampere",["Ampere","Volt","Ohm","Watt"],6,11],
+
+["What is the SI unit of resistance?","Ohm",["Ohm","Volt","Ampere","Watt"],7,12],
+
+["Which equation represents Newton's second law?","F = ma",["F = ma","V = IR","P = VI","E = mc"],7,12],
+
+["Which expression gives kinetic energy?","½mv²",["½mv²","mgh","F/a","mv"],8,12],
+
+["Which expression gives gravitational potential energy?","mgh",["mgh","½mv²","ma","VIt"],8,12],
+
+["Momentum equals what?","mv",["mv","ma","½mv²","mgh"],8,12],
+
+["Which law states every action has an equal and opposite reaction?","Newton's third law",["Newton's third law","Newton's first law","Hooke's law","Snell's law"],7,11],
+
+["Sound in air is what type of wave?","Longitudinal wave",["Longitudinal wave","Transverse wave","Light wave","Stationary electromagnetic wave"],7,12],
+
+["Sound cannot travel through what?","Vacuum",["Vacuum","Water","Steel","Air"],6,11],
+
+["What is the SI unit of frequency?","Hertz",["Hertz","Joule","Pascal","Tesla"],7,12],
+
+["Which visible colour has the longest wavelength?","Red",["Red","Violet","Blue","Green"],8,12],
+
+["According to Ohm's law, which equation is correct?","V = IR",["V = IR","P = VI","F = ma","Q = It²"],8,12],
+
+["What is the approximate acceleration due to gravity near Earth's surface?","9.8 m/s²",["9.8 m/s²","3.0 × 10⁸ m/s²","6.67 m/s²","1.6 m/s²"],8,12]
+
+]
+
+};
+
+
+/* ===========================
+GENERATED QUESTIONS
+=========================== */
+
+function generatedSubjectQuestions(subject,grade){
+
+    const generated=[];
+
+    if(subject==="Physics"){
+
+        for(let i=0;i<35;i++){
+
+            if(grade<=5){
+
+                const distance=random(40,180);
+                const time=random(2,12);
+
+                const speed=
+                    Number(
+                        (distance/time)
+                        .toFixed(2)
+                    );
+
+                generated.push({
+                    question:
+                        `An object travels ${distance} m in ${time} s. What is its average speed in m/s?`,
+                    correct:String(speed),
+                    answers:numericOptions(speed,16)
+                });
+
+            }else if(grade<=8){
+
+                const mass=random(2,22);
+                const acceleration=random(2,14);
+                const force=mass*acceleration;
+
+                generated.push({
+                    question:
+                        `A ${mass} kg object accelerates at ${acceleration} m/s². What force acts on it?`,
+                    correct:String(force),
+                    answers:numericOptions(force,30)
+                });
+
+            }else if(grade<=10){
+
+                const voltage=random(8,30);
+                const resistance=random(2,14);
+
+                const current=
+                    Number(
+                        (voltage/resistance)
+                        .toFixed(2)
+                    );
+
+                generated.push({
+                    question:
+                        `A ${resistance} Ω resistor is connected to ${voltage} V. What current flows?`,
+                    correct:String(current),
+                    answers:numericOptions(current,5)
+                });
+
+            }else{
+
+                const mass=random(3,18);
+                const velocity=random(4,18);
+
+                const ke=
+                    .5*mass*velocity*velocity;
+
+                generated.push({
+                    question:
+                        `Calculate the kinetic energy of a ${mass} kg body moving at ${velocity} m/s.`,
+                    correct:String(ke),
+                    answers:numericOptions(
+                        ke,
+                        Math.max(
+                            20,
+                            Math.round(ke*.3)
+                        )
+                    )
+                });
+            }
+        }
+    }
+
+    if(subject==="Chemistry"){
+
+        const elements=[
+            ["Hydrogen","H",1],
+            ["Helium","He",2],
+            ["Lithium","Li",3],
+            ["Carbon","C",6],
+            ["Nitrogen","N",7],
+            ["Oxygen","O",8],
+            ["Sodium","Na",11],
+            ["Magnesium","Mg",12],
+            ["Aluminium","Al",13],
+            ["Silicon","Si",14],
+            ["Phosphorus","P",15],
+            ["Sulfur","S",16],
+            ["Chlorine","Cl",17],
+            ["Potassium","K",19],
+            ["Calcium","Ca",20],
+            ["Iron","Fe",26],
+            ["Copper","Cu",29],
+            ["Silver","Ag",47],
+            ["Gold","Au",79]
+        ];
+
+        elements.forEach(element=>{
+
+            const wrongSymbols=
+                shuffle(
+                    elements
+                    .filter(e=>e[1]!==element[1])
+                    .map(e=>e[1])
+                ).slice(0,3);
+
+            generated.push({
+                question:
+                    `What is the chemical symbol for ${element[0]}?`,
+                correct:element[1],
+                answers:shuffle([
+                    element[1],
+                    ...wrongSymbols
+                ])
+            });
+
+            if(grade>=7){
+
+                generated.push({
+                    question:
+                        `What is the atomic number of ${element[0]}?`,
+                    correct:String(element[2]),
+                    answers:numericOptions(element[2],8)
+                });
+            }
+        });
+    }
+
+    if(subject==="Biology"){
+
+        const items=[
+            ["mitochondrion","aerobic ATP production"],
+            ["ribosome","protein synthesis"],
+            ["nucleus","storage of most genetic information"],
+            ["chloroplast","photosynthesis"],
+            ["lysosome","intracellular digestion"],
+            ["nephron","urine formation and filtration"],
+            ["alveolus","gas exchange"],
+            ["villus","increasing intestinal absorption"],
+            ["platelet","blood clotting"],
+            ["red blood cell","oxygen transport"]
+        ];
+
+        items.forEach(item=>{
+
+            const wrong=
+                shuffle(
+                    items
+                    .filter(x=>x[1]!==item[1])
+                    .map(x=>x[1])
+                ).slice(0,3);
+
+            generated.push({
+                question:
+                    `Which function is most strongly associated with the ${item[0]}?`,
+                correct:item[1],
+                answers:shuffle([
+                    item[1],
+                    ...wrong
+                ])
+            });
+        });
+    }
+
+    if(subject==="Geography"){
+
+        const capitals=[
+            ["India","New Delhi"],
+            ["Japan","Tokyo"],
+            ["Australia","Canberra"],
+            ["Canada","Ottawa"],
+            ["Brazil","Brasília"],
+            ["Egypt","Cairo"],
+            ["France","Paris"],
+            ["Germany","Berlin"],
+            ["Italy","Rome"],
+            ["China","Beijing"],
+            ["Nepal","Kathmandu"],
+            ["Bhutan","Thimphu"],
+            ["Bangladesh","Dhaka"],
+            ["Saudi Arabia","Riyadh"],
+            ["United Arab Emirates","Abu Dhabi"],
+            ["Kuwait","Kuwait City"],
+            ["South Korea","Seoul"],
+            ["Thailand","Bangkok"]
+        ];
+
+        capitals.forEach(item=>{
+
+            const wrong=
+                shuffle(
+                    capitals
+                    .filter(x=>x[1]!==item[1])
+                    .map(x=>x[1])
+                ).slice(0,3);
+
+            generated.push({
+                question:
+                    `What is the capital of ${item[0]}?`,
+                correct:item[1],
+                answers:shuffle([
+                    item[1],
+                    ...wrong
+                ])
+            });
+        });
+    }
+
+    if(subject==="History"){
+
+        const events=[
+            ["First Battle of Panipat",1526],
+            ["Battle of Plassey",1757],
+            ["Battle of Buxar",1764],
+            ["Revolt of 1857",1857],
+            ["Indian National Congress founded",1885],
+            ["Partition of Bengal",1905],
+            ["Jallianwala Bagh massacre",1919],
+            ["Non-Cooperation Movement",1920],
+            ["Dandi March",1930],
+            ["Quit India Movement",1942],
+            ["Indian independence",1947],
+            ["India became a republic",1950]
+        ];
+
+        events.forEach(item=>{
+
+            generated.push({
+                question:
+                    `In which year did the ${item[0]} occur?`,
+                correct:String(item[1]),
+                answers:shuffle([
+                    String(item[1]),
+                    String(item[1]-5),
+                    String(item[1]+5),
+                    String(item[1]+10)
+                ])
+            });
+        });
+    }
+
+    if(subject==="Political Science"){
+
+        const articles=[
+            ["Article 14","Equality before law"],
+            ["Article 19","Certain freedoms including speech"],
+            ["Article 21","Protection of life and personal liberty"],
+            ["Article 21A","Right to education"],
+            ["Article 25","Freedom of conscience and religion"],
+            ["Article 32","Constitutional remedies"]
+        ];
+
+        articles.forEach(item=>{
+
+            const wrong=
+                shuffle(
+                    articles
+                    .filter(x=>x[1]!==item[1])
+                    .map(x=>x[1])
+                ).slice(0,3);
+
+            generated.push({
+                question:
+                    `${item[0]} of the Indian Constitution is mainly associated with what?`,
+                correct:item[1],
+                answers:shuffle([
+                    item[1],
+                    ...wrong
+                ])
+            });
+        });
+    }
+
+    return generated;
+}
+
+
+/* ===========================
+SUITABLE QUESTIONS
+=========================== */
+
+function getSuitableQuestions(){
+
+    const bank=
+        questionDatabase[
+            selectedSubject
+        ] || [];
+
+    return bank
+        .filter(item=>
+            selectedGrade>=item[3] &&
+            selectedGrade<=item[4]
+        )
+        .map(item=>({
+            question:item[0],
+            correct:item[1],
+            answers:shuffle(item[2])
+        }));
+}
+
+
+/* ===========================
+CREATE 20 QUESTIONS
+=========================== */
+
+function createQuiz(){
+
+    activeQuestions=[];
+
+    const used=new Set();
+
+    if(selectedSubject==="Maths"){
+
+        let attempts=0;
+
+        while(
+            activeQuestions.length<20 &&
+            attempts<2000
+        ){
+
+            attempts++;
+
+            const q=
+                createMathQuestion(
+                    selectedGrade
+                );
+
+            if(!used.has(q.question)){
+
+                used.add(q.question);
+                activeQuestions.push(q);
+            }
+        }
+
+        activeQuestions=
+            shuffle(activeQuestions);
+
+        return;
+    }
+
+    let pool=[
+        ...getSuitableQuestions(),
+        ...generatedSubjectQuestions(
+            selectedSubject,
+            selectedGrade
+        )
+    ];
+
+    pool=shuffle(pool);
+
+    for(const q of pool){
+
+        if(activeQuestions.length>=20){
+            break;
+        }
+
+        if(!used.has(q.question)){
+
+            used.add(q.question);
+
+            activeQuestions.push({
+                question:q.question,
+                correct:q.correct,
+                answers:shuffle(q.answers)
+            });
+        }
+    }
+
+    activeQuestions=
+        shuffle(activeQuestions);
+}
+
+
+/* ===========================
+DIFFICULTY
+=========================== */
+
+function getDifficulty(){
+
+    if(selectedGrade<=2)
+        return "CHALLENGING";
+
+    if(selectedGrade<=5)
+        return "HARD";
+
+    if(selectedGrade<=8)
+        return "VERY HARD";
+
+    if(selectedGrade<=10)
+        return "EXPERT";
+
+    return "EXTREME";
+}
+
+
+/* ===========================
+START
+=========================== */
+
+function startQuiz(){
+
+    currentQuestion=0;
+    score=0;
+    answered=false;
+    quizFinished=false;
+    timeLeft=TOTAL_TIME;
+
+    document
+        .getElementById("quizGrade")
+        .textContent=
+        ordinal(selectedGrade);
+
+    document
+        .getElementById("quizSubject")
+        .textContent=
+        selectedSubject;
+
+    document
+        .getElementById("difficultyText")
+        .textContent=
+        "🔥 " + getDifficulty();
+
+    document
+        .getElementById("liveScore")
+        .textContent="0";
+
+    showPage("quizPage");
+
+    startTimer();
+    loadQuestion();
+}
+
+
+/* ===========================
+TIMER
+=========================== */
+
+function startTimer(){
+
+    clearInterval(timerInterval);
+
+    updateTimerDisplay();
+
+    timerInterval=
+        setInterval(()=>{
+
+            timeLeft--;
+
+            if(timeLeft<0){
+                timeLeft=0;
+            }
+
+            updateTimerDisplay();
+
+            if(timeLeft<=0){
+
+                clearInterval(timerInterval);
+
+                finishQuiz(true);
+            }
+
+        },1000);
+}
+
+function updateTimerDisplay(){
+
+    const display=
+        document.getElementById(
+            "timerDisplay"
+        );
+
+    const minutes=
+        Math.floor(timeLeft/60);
+
+    const seconds=
+        timeLeft%60;
+
+    display.textContent=
+        String(minutes).padStart(2,"0") +
+        ":" +
+        String(seconds).padStart(2,"0");
+
+    display.classList.remove(
+        "timer-warning",
+        "timer-danger"
+    );
+
+    if(timeLeft<=30){
+        display.classList.add(
+            "timer-danger"
+        );
+    }
+    else if(timeLeft<=60){
+        display.classList.add(
+            "timer-warning"
+        );
+    }
+}
+
+
+/* ===========================
+LOAD QUESTION
+=========================== */
+
+function loadQuestion(){
+
+    if(quizFinished) return;
+
+    answered=false;
+
+    const q=
+        activeQuestions[
+            currentQuestion
+        ];
+
+    if(!q){
+
+        finishQuiz(false);
+        return;
+    }
+
+    const total=
+        activeQuestions.length;
+
+    document
+        .getElementById("feedback")
+        .textContent="";
+
+    document
+        .getElementById("feedback")
+        .className="feedback";
+
+    document
+        .getElementById("nextBtn")
+        .style.display="none";
+
+    document
+        .getElementById("questionCounter")
+        .textContent=
+        `${currentQuestion+1} / ${total}`;
+
+    document
+        .getElementById("questionText")
+        .textContent=
+        q.question;
+
+    document
+        .getElementById("progressBar")
+        .style.width=
+        `${((currentQuestion+1)/total)*100}%`;
+
+    const container=
+        document.getElementById(
+            "answerContainer"
+        );
+
+    container.innerHTML="";
+
+    q.answers.forEach((answer,index)=>{
+
+        const button=
+            document.createElement(
+                "button"
+            );
+
+        button.className=
+            "answer-btn";
+
+        button.textContent=
+            `${String.fromCharCode(65+index)}. ${answer}`;
+
+        button.dataset.answer=
+            answer;
+
+        button.onclick=()=>{
+
+            checkAnswer(
+                button,
+                answer
+            );
+        };
+
+        container.appendChild(button);
+    });
+}
+
+
+/* ===========================
+CHECK ANSWER
+=========================== */
+
+function checkAnswer(
+    selectedButton,
+    selectedAnswer
+){
+
+    if(answered || quizFinished){
+        return;
+    }
+
+    answered=true;
+
+    const q=
+        activeQuestions[
+            currentQuestion
+        ];
+
+    const correct=
+        String(q.correct);
+
+    const buttons=
+        document.querySelectorAll(
+            ".answer-btn"
+        );
+
+    buttons.forEach(button=>{
+
+        button.disabled=true;
+
+        if(
+            button.dataset.answer===
+            correct
+        ){
+            button.classList.add(
+                "correct"
+            );
+        }
+    });
+
+    const feedback=
+        document.getElementById(
+            "feedback"
+        );
+
+    if(
+        String(selectedAnswer)===
+        correct
+    ){
+
+        score++;
+
+        selectedButton.classList.add(
+            "correct"
+        );
+
+        feedback.textContent=
+            "✓ Correct — excellent work!";
+
+        feedback.className=
+            "feedback correct-text";
+
+        document
+            .getElementById("liveScore")
+            .textContent=
+            score;
+
+        playCorrectSound();
+        launchConfetti();
+
+    }else{
+
+        selectedButton.classList.add(
+            "wrong"
+        );
+
+        feedback.textContent=
+            "✕ Incorrect. Correct answer: " +
+            correct;
+
+        feedback.className=
+            "feedback wrong-text";
+
+        playWrongSound();
+    }
+
+    const nextButton=
+        document.getElementById(
+            "nextBtn"
+        );
+
+    nextButton.style.display=
+        "inline-block";
+
+    nextButton.textContent=
+        currentQuestion===
+        activeQuestions.length-1
+        ? "View Results →"
+        : "Next Question →";
+}
+
+
+/* ===========================
+NEXT
+=========================== */
+
+function nextQuestion(){
+
+    if(quizFinished) return;
+
+    currentQuestion++;
+
+    if(
+        currentQuestion<
+        activeQuestions.length
+    ){
+        loadQuestion();
+    }
+    else{
+        finishQuiz(false);
+    }
+}
+
+
+/* ===========================
+RESULT
+=========================== */
+
+function finishQuiz(timeExpired){
+
+    if(quizFinished) return;
+
+    quizFinished=true;
+
+    clearInterval(timerInterval);
+
+    const total=
+        activeQuestions.length;
+
+    const percentage=
+        total
+        ? (score/total)*100
+        : 0;
+
+    document
+        .getElementById("scoreDisplay")
+        .textContent=
+        `${score}/${total}`;
+
+    let message="";
+
+    if(timeExpired){
+
+        message=
+            "Time's up — challenge complete.";
+
+    }else if(percentage===100){
+
+        message=
+            "Perfect score. Outstanding performance!";
+
+        launchConfetti();
+
+        setTimeout(
+            launchConfetti,
+            400
+        );
+
+        setTimeout(
+            launchConfetti,
+            800
+        );
+
+    }else if(percentage>=85){
+
+        message=
+            "Excellent result. You're operating at a very high level.";
+
+    }else if(percentage>=70){
+
+        message=
+            "Strong performance. You handled the challenge well.";
+
+    }else if(percentage>=50){
+
+        message=
+            "Good effort. Review the missed topics and try again.";
+
+    }else{
+
+        message=
+            "A tough round. Keep practising and come back stronger.";
+    }
+
+    document
+        .getElementById("resultMessage")
+        .textContent=
+        message;
+
+    const usedSeconds=
+        TOTAL_TIME-timeLeft;
+
+    const usedMinutes=
+        Math.floor(
+            usedSeconds/60
+        );
+
+    const seconds=
+        usedSeconds%60;
+
+    document
+        .getElementById("resultTime")
+        .textContent=
+        `Time used: ${
+            String(usedMinutes)
+            .padStart(2,"0")
+        }:${
+            String(seconds)
+            .padStart(2,"0")
+        }`;
+
+    showPage("resultPage");
+}
+
+
+/* ===========================
+RESTART
+=========================== */
+
+function restartQuiz(){
+
+    clearInterval(timerInterval);
+
+    currentQuestion=0;
+    score=0;
+    answered=false;
+    quizFinished=false;
+
+    activeQuestions=[];
+    selectedSubject="";
+    timeLeft=TOTAL_TIME;
+
+    showPage("classPage");
+}
+
+</script>
+
+</body>
+</html>
